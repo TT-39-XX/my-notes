@@ -113,9 +113,9 @@ while running:
             running = False
         elif event.type == pygame.KEYDOWN:
             if event.key in (pygame.K_UP, ord('w')):
-                next_direction = (0, 1)     # 上（格子 y 增大）
+                next_direction = (0, -1)    # 上（屏幕 y 减小）
             elif event.key in (pygame.K_DOWN, ord('s')):
-                next_direction = (0, -1)    # 下
+                next_direction = (0, 1)     # 下（屏幕 y 增大）
             elif event.key in (pygame.K_LEFT, ord('a')):
                 next_direction = (-1, 0)    # 左
             elif event.key in (pygame.K_RIGHT, ord('d')):
