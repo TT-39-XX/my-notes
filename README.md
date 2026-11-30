@@ -20,6 +20,58 @@
 - 建议一篇笔记一个文件，按主题逐步建立目录分类。
 - 修改后提交并推送到 `main` 分支，保持线上与本地同步。
 
+## Git 常用命令
+
+仓库信息：本地目录 `D:\GITHUB\ｍy-notes`（首字母为全角字符 `ｍ`），分支 `main`，远程 `https://github.com/TT-39-XX/my-notes.git`。
+
+### 日常提交（最常用）
+
+```bash
+cd "D:/GITHUB/ｍy-notes"       # 进入仓库
+
+git status                     # 查看改了哪些文件
+git add .                      # 把所有改动放入暂存区
+git commit -m "说明改了什么"    # 生成一个提交
+git push                       # 推送到 GitHub
+```
+
+### 查看与对比
+
+```bash
+git status                     # 当前改动状态
+git diff                       # 未暂存的改动内容
+git diff --cached              # 已暂存、即将提交的内容
+git log --oneline              # 简洁的提交历史
+```
+
+### 撤销操作
+
+```bash
+git restore 文件名              # 撤销工作区某文件的修改
+git restore --staged 文件名     # 把文件从暂存区移回工作区
+git commit --amend -m "新说明"  # 修改上一个提交的说明（未推送时）
+git revert 提交号               # 撤销某个已提交改动（安全，生成新提交）
+```
+
+注意：`git reset --hard` 会丢弃所有未提交改动，使用前请确认不再需要。
+
+### 同步远程
+
+```bash
+git pull                       # 拉取远程最新内容并合并到本地
+git fetch                      # 只下载远程更新，不自动合并
+```
+
+建议每次开始编辑前先 `git pull`，可避免推送时产生冲突。
+
+### 已知问题
+
+在 Windows 上执行 `git push` 若遇到证书吊销检查失败（`CRYPT_E_NO_REVOCATION_CHECK`），用以下命令代替：
+
+```bash
+GIT_SSL_NO_VERIFY=true git -c http.sslBackend=openssl push
+```
+
 ## 维护
 
 本仓库由个人维护，内容随学习和实践持续更新；目录结构会随着笔记积累逐步整理完善。
