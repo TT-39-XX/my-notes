@@ -74,9 +74,15 @@ GIT_SSL_NO_VERIFY=true git -c http.sslBackend=openssl push
 
 ## 贪吃蛇游戏
 
-[`snake_game.py`](snake_game.py) 是一个用 Python 标准库 `turtle` 编写的贪吃蛇游戏，**无需安装任何第三方库**，装了 Python 3 就能玩。代码带详细中文注释，适合边玩边学。
+[`snake_game.py`](snake_game.py) 是一个用 Python + `pygame` 编写的贪吃蛇游戏，代码带详细中文注释，适合边玩边学。
 
-**运行**：
+**运行前准备**：
+
+```bash
+python -m pip install pygame    # 安装 pygame（只需一次）
+```
+
+**运行**：在项目文件夹打开命令行，输入
 
 ```bash
 python snake_game.py
@@ -84,7 +90,28 @@ python snake_game.py
 
 **操作**：方向键或 `W/A/S/D` 控制方向，吃到红色食物得分，撞墙或咬到自己是游戏结束，按 `R` 重新开始。
 
-**学习要点**：蛇身用列表表示（头在第 0 位）、每帧"头插尾删"实现移动与增长、方向缓冲防止掉头、`ontimer` 驱动游戏循环。
+**学习要点**：蛇身用列表表示（头在第 0 位）、每帧"头插尾删"实现移动与增长、方向缓冲防止掉头、主循环驱动游戏。
+
+### 常见问题：提示 "Python was not found"
+
+如果运行 `python` 时报下面这个错：
+
+```
+Python was not found; run without arguments to install from the Microsoft Store...
+```
+
+原因是 Windows 的 `python` 命令被微软商店的**占位符**拦截了，没指向真正的 Python。两种解决办法：
+
+**办法一（推荐）：用完整路径运行**
+
+```bash
+"C:\Users\21259\.workbuddy\binaries\python\versions\3.13.12\python.exe" snake_game.py
+```
+
+**办法二：安装官方 Python**
+
+到 [python.org/downloads](https://www.python.org/downloads/) 下载安装，安装时**勾选 "Add Python to PATH"**，装完重新打开命令行即可直接用 `python`。
+
 
 ## 维护
 
