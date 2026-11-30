@@ -72,6 +72,20 @@ git fetch                      # 只下载远程更新，不自动合并
 GIT_SSL_NO_VERIFY=true git -c http.sslBackend=openssl push
 ```
 
+## 贪吃蛇游戏
+
+[`snake_game.py`](snake_game.py) 是一个用 Python 标准库 `turtle` 编写的贪吃蛇游戏，**无需安装任何第三方库**，装了 Python 3 就能玩。代码带详细中文注释，适合边玩边学。
+
+**运行**：
+
+```bash
+python snake_game.py
+```
+
+**操作**：方向键或 `W/A/S/D` 控制方向，吃到红色食物得分，撞墙或咬到自己是游戏结束，按 `R` 重新开始。
+
+**学习要点**：蛇身用列表表示（头在第 0 位）、每帧"头插尾删"实现移动与增长、方向缓冲防止掉头、`ontimer` 驱动游戏循环。
+
 ## 维护
 
 本仓库由个人维护，内容随学习和实践持续更新；目录结构会随着笔记积累逐步整理完善。
