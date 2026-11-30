@@ -28,7 +28,7 @@ import random      # 随机生成食物
 CELL = 20          # 每个格子的边长（像素）
 GRID = 20          # 棋盘是 20 × 20 格
 WINDOW = GRID * CELL   # 窗口边长 = 400 像素
-SPEED = 10         # 每秒移动步数（数字越大越快）
+SPEED = 6          # 每秒移动步数（数字越大越快；新手建议 5-8）
 
 # 颜色（R, G, B）
 BG = (32, 32, 32)             # 背景：深灰
@@ -44,7 +44,8 @@ pygame.init()
 screen = pygame.display.set_mode((WINDOW, WINDOW + 30))  # 顶部留 30px 显示分数
 pygame.display.set_caption('贪吃蛇 Snake')
 clock = pygame.time.Clock()      # 控制帧率
-font = pygame.font.Font(None, 22)   # 用 pygame 内置字体，避免系统字体兼容问题
+# 用系统微软雅黑字体文件渲染中文（pygame 的内置字体不支持中文）
+font = pygame.font.Font(r'C:\Windows\Fonts\msyh.ttc', 20)
 
 # ============================================================
 # 3. 游戏状态（用格子坐标表示，第 0 个元素是蛇头）
@@ -92,10 +93,12 @@ def draw():
     # 画食物（红色圆点）
     fx, fy = to_pixel(food)
     pygame.draw.circle(screen, FOOD, (fx + CELL // 2, fy + CELL // 2), CELL // 2 - 2)
-    # 画分数（窗口顶部区域）
-    msg = '得分: {}   |   方向键/WASD 控制   |   R 重开'.format(score)
+    # 画状态栏（窗口顶部区域）——显示分数和当前方向，便于确认按键是否生效
+    dir_name = {(1, 0): '右', (-1, 0): '左', (0, 1): '下', (0, -1): '上'}.get(direction, '?')
     if game_over:
-        msg = '游戏结束！最终得分: {}   |   按 R 重新开始'.format(score)
+        msg = '游戏结束！得分: {}   |   按方向键或 R 重新开始'.format(score)
+    else:
+        msg = '得分: {}   当前方向: {}   |   方向键/WASD 控制'.format(score, dir_name)
     img = font.render(msg, True, TEXT)
     screen.blit(img, (10, 6))
     pygame.display.update()
@@ -112,6 +115,13 @@ while running:
         if event.type == pygame.QUIT:
             running = False
         elif event.type == pygame.KEYDOWN:
+            # 游戏结束后，按任意方向键或 R 都能重新开始
+            if game_over and event.key in (
+                    pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT,
+                    ord('w'), ord('a'), ord('s'), ord('d'), ord('r')):
+                snake, direction, next_direction, score, food = reset()
+                game_over = False
+
             if event.key in (pygame.K_UP, ord('w')):
                 next_direction = (0, -1)    # 上（屏幕 y 减小）
             elif event.key in (pygame.K_DOWN, ord('s')):
@@ -120,9 +130,6 @@ while running:
                 next_direction = (-1, 0)    # 左
             elif event.key in (pygame.K_RIGHT, ord('d')):
                 next_direction = (1, 0)     # 右
-            elif event.key == ord('r'):
-                snake, direction, next_direction, score, food = reset()
-                game_over = False
 
     if not game_over:
         # --- 防掉头：新方向不能是当前方向的反方向 ---
